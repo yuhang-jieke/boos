@@ -1,0 +1,18 @@
+Nacos:
+  Addr: "115.190.57.118"
+  Prot: 8848
+  Namespace: ""
+  DataId: "demo-config"
+  Group: "DEFAULT_GROUP"
+
+Mysql:
+  Host: "115.190.57.118"
+  Port: 3306
+  User: "root"
+  Password: "4ay1nkal3u8ed77y"
+  Database: "week2"
+Redis:
+  Host: "115.190.57.118"
+  Port: 6379
+  Password: "4ay1nkal3u8ed77y"
+  Database: 0

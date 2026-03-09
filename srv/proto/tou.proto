@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+option go_package ="./";
+
+package ecommerce;
+
+// ------------------------------------ 
+// Messages
+// ------------------------------------ 
+
+//--------------------------------tous--------------------------------
+message Tous {
+  int64 id = 1; //id
+  int64 createdAt = 2; //createdAt
+  int64 updatedAt = 3; //updatedAt
+  int64 deletedAt = 4; //deletedAt
+  string title = 5; //标题
+  string content = 6; //内容
+  int64 typeId = 7; //类型Id
+}
+
+message AddTousReq {
+  string title = 1; //标题
+  string content = 2; //内容
+  int64 typeId = 3; //类型Id
+}
+
+message AddTousResp {
+  string message =1;
+}
+
+message UpdateTousReq {
+  int64 id = 1; //id
+  int64 createdAt = 2; //createdAt
+  int64 updatedAt = 3; //updatedAt
+  int64 deletedAt = 4; //deletedAt
+  string title = 5; //标题
+  string content = 6; //内容
+  int64 typeId = 7; //类型Id
+}
+
+message UpdateTousResp {
+  string message =1;
+}
+
+message DelTousReq {
+  int64 id = 1; //id
+}
+
+message DelTousResp {
+  string message =1;
+}
+
+message GetTousByIdReq {
+  int64 id = 1; //id
+}
+
+message GetTousByIdResp {
+  Tous tous = 1; //tous
+}
+
+message SearchTousReq {
+  int64 page = 1; //page
+  int64 limit = 2; //limit
+  int64 id = 3; //id
+  int64 createdAt = 4; //createdAt
+  int64 updatedAt = 5; //updatedAt
+  int64 deletedAt = 6; //deletedAt
+  string title = 7; //标题
+  string content = 8; //内容
+  int64 typeId = 9; //类型Id
+}
+
+message SearchTousResp {
+  repeated Tous tous = 1; //tous
+}
+
+
+
+// ------------------------------------ 
+// Rpc Func
+// ------------------------------------ 
+
+service EcommerceService{ 
+
+	 //-----------------------tous----------------------- 
+	 rpc AddTous(AddTousReq) returns (AddTousResp); 
+	 rpc UpdateTous(UpdateTousReq) returns (UpdateTousResp); 
+	 rpc DelTous(DelTousReq) returns (DelTousResp); 
+	 rpc GetTousById(GetTousByIdReq) returns (GetTousByIdResp); 
+	 rpc SearchTous(SearchTousReq) returns (SearchTousResp); 
+
+}
